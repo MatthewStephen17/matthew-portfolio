@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Matthew Stephen - Student Developer, App Creator & Tech Enthusiast.">
+    <title>Matthew Stephen | Student Developer</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        background: '#020617', // Slate 950 (Rich dark background)
+                        surface: '#0f172a',    // Slate 900
+                        borderGlow: '#0ea5e9',  // Sky 500
+                        accent: '#8b5cf6',      // Violet 500
+                        cardBg: '#1e293b'       // Slate 800
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #020617; color: #f1f5f9; overflow-x: hidden; }
+        
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .premium-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .premium-card:hover {
+            border-color: rgba(14, 165, 233, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.15);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .terminal-header {
+            background: rgba(30, 41, 59, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-white">
+
+    <!-- Floating Blur Orbs -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-sky-500/10 rounded-full filter blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute bottom-[20%] right-[-10%] w-[600px] h-[600px] bg-violet-600/10 rounded-full filter blur-[150px] animate-pulse-slow"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl overflow-hidden border border-white/10 group-hover:border-sky-500/50 transition-all duration-300 flex items-center justify-center bg-slate-900/80">
+                        <img src="KID LOGO-1.jpg" alt="Logo" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=\'w-full h-full bg-gradient-to-tr from-sky-500 to-violet-500 flex items-center justify-center text-white font-black text-lg\'>M</div>'">
+                    </div>
+                    <span class="text-2xl font-black tracking-tight text-white group-hover:text-sky-400 transition-colors">
+                        Matthew<span class="text-sky-500">.</span>
+                    </span>
+                </a>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex space-x-10">
+                    <a href="#about" class="text-sm font-semibold text-slate-300 hover:text-sky-400 transition-colors">About</a>
+                    <a href="#projects" class="text-sm font-semibold text-slate-300 hover:text-sky-400 transition-colors">Projects</a>
+                    <a href="#journey" class="text-sm font-semibold text-slate-300 hover:text-sky-400 transition-colors">Journey</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-300 hover:text-sky-400 transition-colors">Services</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="#contact" class="px-6 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-500/40 text-sm font-semibold transition-all duration-300">
+                        Let's Talk
+                    </a>
+                </div>
+
+                <!-- Mobile Navigation Button -->
+                <button class="md:hidden text-slate-300 hover:text-white" id="mobile-menu-btn" aria-label="Toggle menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Panel -->
+        <div class="md:hidden hidden bg-slate-950/95 border-b border-white/5 absolute w-full shadow-2xl z-50 backdrop-blur-lg" id="mobile-menu">
+            <div class="px-6 py-6 flex flex-col space-y-4">
+                <a href="#about" class="text-slate-300 hover:text-sky-400 mobile-link text-lg font-medium">About</a>
+                <a href="#projects" class="text-slate-300 hover:text-sky-400 mobile-link text-lg font-medium">Projects</a>
+                <a href="#journey" class="text-slate-300 hover:text-sky-400 mobile-link text-lg font-medium">Journey</a>
+                <a href="#services" class="text-slate-300 hover:text-sky-400 mobile-link text-lg font-medium">Services</a>
+                <hr class="border-white/5">
+                <a href="#contact" class="text-sky-400 font-semibold mobile-link text-lg">Let's Talk</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-24 px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/10 text-sky-400 text-xs font-bold mb-8 border border-sky-500/20 uppercase tracking-widest">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
+                </span>
+                Coding &amp; Learning Daily
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-black tracking-tight mb-6 leading-none">
+                <span class="text-white">Matthew Stephen</span>
+            </h1>
+            <h3 class="text-2xl md:text-4xl font-extrabold tracking-wide gradient-text mb-8 uppercase">
+                Aspiring Software Developer
+            </h3>
+            
+            <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-3xl mx-auto leading-relaxed">
+                I'm a high school student with an intense curiosity for writing code, building digital tools, and solving complex problems. Currently, I'm diving deep into mobile development with Flutter, backend logic with Firebase/Python, and building optimized, highly-interactive web environments.
+            </p>
+            
+            <!-- Clean, High-Fidelity Inline SVG Social Links -->
+            <div class="flex justify-center items-center gap-6 mb-12">
+                <!-- GitHub -->
+                <a href="https://github.com/MatthewStephen17" target="_blank" aria-label="GitHub" class="w-12 h-12 rounded-xl bg-white/5 hover:bg-sky-500/10 border border-white/5 hover:border-sky-500/40 flex items-center justify-center text-slate-300 hover:text-sky-400 transition-all duration-300 hover:-translate-y-1">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                    </svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/matthew-stephen-a54605341/" target="_blank" aria-label="LinkedIn" class="w-12 h-12 rounded-xl bg-white/5 hover:bg-sky-500/10 border border-white/5 hover:border-sky-500/40 flex items-center justify-center text-slate-300 hover:text-sky-400 transition-all duration-300 hover:-translate-y-1">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/matthew_stephen004/" target="_blank" aria-label="Instagram" class="w-12 h-12 rounded-xl bg-white/5 hover:bg-sky-500/10 border border-white/5 hover:border-sky-500/40 flex items-center justify-center text-slate-300 hover:text-sky-400 transition-all duration-300 hover:-translate-y-1">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                    </svg>
+                </a>
+                <!-- Twitter/X -->
+                <a href="https://twitter.com/StephenMat18419" target="_blank" aria-label="Twitter" class="w-12 h-12 rounded-xl bg-white/5 hover:bg-sky-500/10 border border-white/5 hover:border-sky-500/40 flex items-center justify-center text-slate-300 hover:text-sky-400 transition-all duration-300 hover:-translate-y-1">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition-all shadow-[0_0_25px_rgba(14,165,233,0.35)] flex items-center justify-center gap-2 group">
+                    Explore My Creations <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-bold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="aspect-square rounded-3xl overflow-hidden border border-white/10 relative group bg-slate-900/40">
+                        <div class="absolute inset-0 bg-gradient-to-br from-sky-500/10 to-violet-500/10 flex items-center justify-center">
+                            <img src="KID LOGO-1.jpg" alt="Matthew Stephen Profile Photo" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out" onerror="this.src='https://placehold.co/800x800/0f172a/0ea5e9?text=Matthew+Stephen'">
+                        </div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 glass-card px-5 py-4 rounded-2xl flex items-center gap-4 hidden md:flex border border-white/10">
+                        <div class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center text-sky-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xl font-black text-white">Full Focus</p>
+                            <p class="text-xs text-slate-400 font-semibold">Constant Innovation</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-sky-400 uppercase tracking-widest mb-2">Who I Am</h2>
+                    <h3 class="text-4xl md:text-5xl font-black mb-6 leading-tight text-white">Always curious, <br/>constantly building.</h3>
+                    
+                    <p class="text-slate-300 mb-6 leading-relaxed text-lg font-normal">
+                        Hello! I’m Matthew Stephen, a student developer passionate about technology, creativity, and solving real-world problems through software.
+                    </p>
+                    <p class="text-slate-300 mb-6 leading-relaxed text-lg font-normal">
+                        I’m currently learning Dart, Flutter, Firebase, Python, and modern development tools while building projects and improving my skills every day. I’m especially interested in AI, mobile app development, and creating platforms that help people connect globally.
+                    </p>
+                    <p class="text-slate-300 mb-8 leading-relaxed text-lg font-normal">
+                        One of my goals is to build technology that makes international delivery and communication easier and more trusted. Beyond coding, I enjoy learning about innovation, content creation, and exploring new ideas that combine technology and human needs.
+                    </p>
+                    
+                    <!-- Skills Chips -->
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/20 text-sm font-medium flex items-center gap-2 text-slate-300 hover:text-white transition-all"><span class="w-2 h-2 rounded-full bg-orange-400"></span> HTML/CSS/JS</span>
+                        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/20 text-sm font-medium flex items-center gap-2 text-slate-300 hover:text-white transition-all"><span class="w-2 h-2 rounded-full bg-cyan-400"></span> React &amp; Vite</span>
+                        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/20 text-sm font-medium flex items-center gap-2 text-slate-300 hover:text-white transition-all"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Tailwind CSS</span>
+                        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/20 text-sm font-medium flex items-center gap-2 text-slate-300 hover:text-white transition-all"><span class="w-2 h-2 rounded-full bg-blue-400"></span> Flutter &amp; Dart</span>
+                        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/20 text-sm font-medium flex items-center gap-2 text-slate-300 hover:text-white transition-all"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Python &amp; ML</span>
+                        <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 hover:border-sky-500/20 text-sm font-medium flex items-center gap-2 text-slate-300 hover:text-white transition-all"><span class="w-2 h-2 rounded-full bg-violet-400"></span> Git &amp; Cloudflare</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Developer Terminal Section -->
+    <section class="py-16 px-6 bg-slate-950/40 border-y border-white/5 relative">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="text-center mb-10">
+                <h3 class="text-2xl font-bold text-white mb-2">Want to skip the scrolling?</h3>
+                <p class="text-slate-400 text-sm">Query my profile directly using this custom terminal simulator.</p>
+            </div>
+            
+            <div class="w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/90 text-left font-mono">
+                <!-- Window controls bar -->
+                <div class="terminal-header flex items-center justify-between px-5 py-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded-full bg-red-500/80 inline-block"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-yellow-500/80 inline-block"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-green-500/80 inline-block"></span>
+                    </div>
+                    <span class="text-xs text-slate-500 font-bold tracking-wider select-none">matthew@engine: ~</span>
+                    <span class="w-10"></span>
+                </div>
+                
+                <!-- Terminal Console Body -->
+                <div class="p-6 h-80 overflow-y-auto text-sm leading-relaxed custom-scrollbar text-slate-300" id="terminal-body">
+                    <div class="text-slate-500 mb-4 select-none">Welcome to Matthew's CLI v1.2.0. Type 'help' to view available operations.</div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-sky-400 font-bold">matthew@engine:~$</span>
+                        <span class="text-white">cat intro.txt</span>
+                    </div>
+                    <div class="text-slate-400 mb-5">
+                        High school student developer obsessed with constructing practical, clean tools. Currently looking to partner on innovative app structures.
+                    </div>
+                    <div class="flex items-center gap-2" id="input-line">
+                        <span class="text-sky-400 font-bold">matthew@engine:~$</span>
+                        <input type="text" id="terminal-cli" class="bg-transparent text-white border-none outline-none focus:ring-0 w-full font-mono caret-sky-400" autofocus placeholder="type 'help' here..." autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-32 px-6 bg-slate-950/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-sm font-bold text-sky-400 uppercase tracking-widest mb-2">My Work</h2>
+                <h3 class="text-4xl md:text-5xl font-black text-white">Featured Projects</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                
+                <!-- Project 1: RecallOS -->
+                <div class="premium-card rounded-3xl overflow-hidden group reveal flex flex-col h-full">
+                    <div class="h-64 relative overflow-hidden bg-slate-950 border-b border-white/5 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-950 to-slate-950 opacity-60"></div>
+                        <!-- SVG graphic instead of generic images -->
+                        <svg class="w-32 h-32 text-sky-500/20 group-hover:scale-105 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                        <div class="absolute top-4 right-4 px-3.5 py-1 bg-slate-900/80 backdrop-blur-md rounded-lg text-xs font-bold border border-white/5 text-slate-300">
+                            React 19 • Vite • Bun
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-1">
+                        <h4 class="text-2xl font-bold mb-3 text-white">RecallOS (KnowFlow AI)</h4>
+                        <p class="text-slate-400 mb-8 leading-relaxed text-sm">
+                            An advanced cognitive productivity engine and interactive learning dashboard designed to optimize retention, stream study workflows, and track scoring metrics in real-time.
+                        </p>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <a href="https://knowflow-ai-01.matthewstephen291.workers.dev" target="_blank" class="flex-1 py-3.5 text-center rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition-colors">Live Demo</a>
+                            <a href="https://github.com/MatthewStephen17/knowflow-ai-01" target="_blank" class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-sky-500/40 transition-colors text-slate-300 hover:text-white" aria-label="GitHub Repository">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.25.82-.57 0-.28-.01-1.04-.015-2.04-3.338.72-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.74.084-.72.084-.72 1.205.08 1.838 1.23 1.838 1.23 1.07 1.83 2.809 1.3 3.495.99.108-.76.417-1.3.76-1.6-2.665-.3-5.466-1.33-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.3-.54-1.52.105-3.17 0 0 1.005-.32 3.3 1.23.96-.26 1.98-.39 3-.4 1.02.01 2.04.14 3 .4 2.28-1.55 3.285-1.23 3.285-1.23.645 1.65.24 2.87.12 3.17.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.62-5.475 5.92.42.36.81 1.09.81 2.22 0 1.6-.015 2.89-.015 3.28 0 .31.21.69.825.57C20.565 22.09 24 17.59 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: CivicResolve Pro -->
+                <div class="premium-card rounded-3xl overflow-hidden group reveal flex flex-col h-full">
+                    <div class="h-64 relative overflow-hidden bg-slate-950 border-b border-white/5 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-violet-950 to-slate-950 opacity-60"></div>
+                        <!-- SVG graphic instead of generic images -->
+                        <svg class="w-32 h-32 text-violet-500/20 group-hover:scale-105 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                        <div class="absolute top-4 right-4 px-3.5 py-1 bg-slate-900/80 backdrop-blur-md rounded-lg text-xs font-bold border border-white/5 text-slate-300">
+                            Vanilla JS • Tailwind CSS
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-1">
+                        <h4 class="text-2xl font-bold mb-3 text-white">CivicResolve Pro</h4>
+                        <p class="text-slate-400 mb-8 leading-relaxed text-sm">
+                            A professional-grade civic engagement dashboard and ticket management solution. Connects local citizens and municipal administrations using dynamic data models and feedback channels.
+                        </p>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <a href="https://civicresolve-pro.matthewstephen291.workers.dev" target="_blank" class="flex-1 py-3.5 text-center rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition-colors">Live Demo</a>
+                            <a href="https://github.com/MatthewStephen17/civicresolve-pro" target="_blank" class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-sky-500/40 transition-colors text-slate-300 hover:text-white" aria-label="GitHub Repository">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.25.82-.57 0-.28-.01-1.04-.015-2.04-3.338.72-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.74.084-.72.084-.72 1.205.08 1.838 1.23 1.838 1.23 1.07 1.83 2.809 1.3 3.495.99.108-.76.417-1.3.76-1.6-2.665-.3-5.466-1.33-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.3-.54-1.52.105-3.17 0 0 1.005-.32 3.3 1.23.96-.26 1.98-.39 3-.4 1.02.01 2.04.14 3 .4 2.28-1.55 3.285-1.23 3.285-1.23.645 1.65.24 2.87.12 3.17.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.62-5.475 5.92.42.36.81 1.09.81 2.22 0 1.6-.015 2.89-.015 3.28 0 .31.21.69.825.57C20.565 22.09 24 17.59 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey / Timeline Section -->
+    <section id="journey" class="py-32 px-6 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-sm font-bold text-sky-400 uppercase tracking-widest mb-2">My Steps</h2>
+                <h3 class="text-4xl md:text-5xl font-black text-white">Engineering Journey</h3>
+            </div>
+
+            <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
+                
+                <!-- Timeline Card 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-slate-900 shadow-xl shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 text-sky-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] premium-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-extrabold text-lg text-white">App Dev &amp; UI (Dart, Flutter, Firebase)</h4>
+                            <span class="text-xs font-bold text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded">Current</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Deeply exploring native cross-platform layout structures using <b>Dart and Flutter</b>. Combining these apps with <b>Firebase</b> backends for authentication, storage, and database features.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Card 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-slate-900 shadow-xl shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 text-violet-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] premium-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-extrabold text-lg text-white">Python &amp; Machine Learning</h4>
+                            <span class="text-xs font-bold text-violet-400 bg-violet-500/10 px-2.5 py-1 rounded">Recent</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Pivoted into complex application logic. Developed foundational skills in data manipulation with <b>Python</b>, writing backend scripts, and training basic predictive <b>Machine Learning</b> models.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Card 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-slate-900 shadow-xl shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 text-emerald-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] premium-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-extrabold text-lg text-white">Core Web &amp; Git Version Control</h4>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Acquired full autonomy over <b>HTML5, CSS3, and ES6+ JavaScript</b>. Integrated Git and GitHub workflows into my development habit, pushing clean code to stable, active repositories.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Card 4 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-slate-900 shadow-xl shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] premium-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-extrabold text-lg text-white">Visual Design &amp; Origins</h4>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Began configuring tech pipelines by designing visual layouts and editing video assets for local community activities, including launching pages for the Full Gospel Church.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 px-6 bg-slate-950/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-sm font-bold text-sky-400 uppercase tracking-widest mb-2">My Services</h2>
+                <h3 class="text-4xl md:text-5xl font-black text-white">What I Offer</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Web Dev -->
+                <div class="premium-card p-8 rounded-3xl reveal">
+                    <div class="w-14 h-14 bg-sky-500/10 rounded-2xl flex items-center justify-center text-sky-400 mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Web Apps</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Building quick, responsive, single-page web engines using vanilla modern JS or structured React setups.</p>
+                </div>
+                <!-- App Dev -->
+                <div class="premium-card p-8 rounded-3xl reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-violet-500/10 rounded-2xl flex items-center justify-center text-violet-400 mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Mobile Apps</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Designing clean Android/iOS applications with Flutter and native cloud database features.</p>
+                </div>
+                <!-- Python scripts -->
+                <div class="premium-card p-8 rounded-3xl reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-400 mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Python Logic</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Automating basic operational tasks, writing scripts, and integrating basic ML classifiers.</p>
+                </div>
+                <!-- Video editing -->
+                <div class="premium-card p-8 rounded-3xl reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-orange-500/10 rounded-2xl flex items-center justify-center text-orange-400 mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Video Editing</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Pacing, cutting, and optimizing audio tracks to output sharp, modern digital media contents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-32 px-6 relative">
+        <div class="max-w-3xl mx-auto reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-sky-400 uppercase tracking-widest mb-2">Connect</h2>
+                <h3 class="text-4xl md:text-5xl font-black text-white mb-4">Let's Build Together</h3>
+                <p class="text-slate-400 leading-relaxed">Have a query, an app idea, or want to collaborate? Throw a message directly into my mailbox!</p>
+            </div>
+
+            <div class="premium-card p-8 md:p-12 rounded-3xl border border-white/5">
+                <!-- Formspree Integration with accurate fields -->
+                <form action="https://formspree.io/f/xblydoyq" method="POST" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 block">Your Name</label>
+                            <input type="text" name="full_name" required class="w-full bg-slate-950/60 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-sky-500/70 focus:ring-1 focus:ring-sky-500/30 transition-all font-medium">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 block">Your Email</label>
+                            <input type="email" name="email" required class="w-full bg-slate-950/60 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-sky-500/70 focus:ring-1 focus:ring-sky-500/30 transition-all font-medium">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 block">Subject</label>
+                        <input type="text" name="subject" required class="w-full bg-slate-950/60 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-sky-500/70 focus:ring-1 focus:ring-sky-500/30 transition-all font-medium">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 block">Message</label>
+                        <textarea name="message" rows="5" required class="w-full bg-slate-950/60 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-sky-500/70 focus:ring-1 focus:ring-sky-500/30 transition-all resize-none font-medium"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition-all shadow-[0_0_20px_rgba(14,165,233,0.25)]">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="border-t border-white/5 bg-slate-950/80 py-16 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-2xl font-black tracking-tight text-white">
+                Matthew<span class="text-sky-500">.</span>
+            </div>
+            
+            <!-- Complete vectors in footer -->
+            <div class="flex gap-4">
+                <!-- GitHub -->
+                <a href="https://github.com/MatthewStephen17" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-slate-400 hover:bg-sky-500 hover:text-slate-950 transition-all duration-300" aria-label="GitHub">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.25.82-.57 0-.28-.01-1.04-.015-2.04-3.338.72-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.74.084-.72.084-.72 1.205.08 1.838 1.23 1.838 1.23 1.07 1.83 2.809 1.3 3.495.99.108-.76.417-1.3.76-1.6-2.665-.3-5.466-1.33-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.3-.54-1.52.105-3.17 0 0 1.005-.32 3.3 1.23.96-.26 1.98-.39 3-.4 1.02.01 2.04.14 3 .4 2.28-1.55 3.285-1.23 3.285-1.23.645 1.65.24 2.87.12 3.17.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.62-5.475 5.92.42.36.81 1.09.81 2.22 0 1.6-.015 2.89-.015 3.28 0 .31.21.69.825.57C20.565 22.09 24 17.59 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/matthew-stephen-a54605341/" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-slate-400 hover:bg-sky-500 hover:text-slate-950 transition-all duration-300" aria-label="LinkedIn">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/matthew_stephen004/" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-slate-400 hover:bg-sky-500 hover:text-slate-950 transition-all duration-300" aria-label="Instagram">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <!-- Twitter/X -->
+                <a href="https://twitter.com/StephenMat18419" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-slate-400 hover:bg-sky-500 hover:text-slate-950 transition-all duration-300" aria-label="Twitter">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+
+            <p class="text-sm text-slate-500 font-semibold">© 2026 Matthew Stephen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Navbar scroll behavior
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 55) {
+                navbar.classList.add('shadow-xl', 'bg-slate-950/90', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('shadow-xl', 'bg-slate-950/90', 'py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Mobile dropdown panel actions
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Physics
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Run immediately on load
+
+        // CLI Emulator Functions
+        const cliInput = document.getElementById('terminal-cli');
+        const terminalBody = document.getElementById('terminal-body');
+        const inputLine = document.getElementById('input-line');
+
+        cliInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                const command = cliInput.value.trim().toLowerCase();
+                cliInput.value = '';
+
+                // Log the input command
+                const logLine = document.createElement('div');
+                logLine.className = 'flex items-center gap-2 mb-3';
+                logLine.innerHTML = `<span class="text-sky-400 font-bold">matthew@engine:~$</span> <span class="text-white">${command}</span>`;
+                terminalBody.insertBefore(logLine, inputLine);
+
+                // Process commands
+                const resultLine = document.createElement('div');
+                resultLine.className = 'text-slate-400 mb-5 pl-2';
+
+                switch(command) {
+                    case 'help':
+                        resultLine.innerHTML = `
+                            Available operations:<br>
+                            - <span class="text-sky-400 font-bold">about</span>: Output target bio.<br>
+                            - <span class="text-sky-400 font-bold">skills</span>: List developer technical stack.<br>
+                            - <span class="text-sky-400 font-bold">projects</span>: Display core portfolio URLs.<br>
+                            - <span class="text-sky-400 font-bold">clear</span>: Flush console logs.
+                        `;
+                        break;
+                    case 'about':
+                        resultLine.innerText = "Matthew Stephen is a high school developer focused on constructing native applications using Dart/Flutter, Firebase backend architecture, and modern JavaScript environments.";
+                        break;
+                    case 'skills':
+                        resultLine.innerHTML = "Backend: Python, Machine Learning<br>Mobile: Flutter &amp; Dart<br>Web Engine: React 19, Vanilla JS, CSS3, Tailwind CSS<br>Version Control: Git &amp; GitHub";
+                        break;
+                    case 'projects':
+                        resultLine.innerHTML = `
+                            1. <span class="text-white font-bold">RecallOS</span>: knowflow-ai-01.matthewstephen291.workers.dev<br>
+                            2. <span class="text-white font-bold">CivicResolve Pro</span>: civicresolve-pro.matthewstephen291.workers.dev
+                        `;
+                        break;
+                    case 'clear':
+                        // Clear previous terminal content but keep inputs
+                        const logs = terminalBody.querySelectorAll('div:not(#input-line)');
+                        logs.forEach(log => log.remove());
+                        resultLine.innerText = "Terminal flushed.";
+                        break;
+                    default:
+                        resultLine.innerHTML = `<span class="text-red-400">Command not found: '${command}'. Type 'help' for options.</span>`;
+                }
+
+                terminalBody.insertBefore(resultLine, inputLine);
+                // Scroll to bottom of terminal
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
